@@ -5,6 +5,7 @@ function Import-PsModule {
         [Parameter(Mandatory = $true)] [String] $FeedUri,
         [Parameter(Mandatory = $false)] [pscredential] $Credentials,
         [Parameter(Mandatory = $false)] [switch] $EnsureLatest,
+        [Parameter(Mandatory = $false)] [switch] $AllowPrerelease,
         [Parameter(Mandatory = $false)] [Version] $MinimumVersion = $null,
         [Parameter(Mandatory = $false)] [switch] $Global,
         [Parameter(Mandatory = $false)] [string] $Scope = "CurrentUser"
@@ -43,6 +44,9 @@ function Import-PsModule {
             if ($MinimumVersion) {
                 $UpdateArgs.Version += "[$($MinimumVersion), ]"
             }
+            if ($AllowPrerelease) {
+                $UpdateArgs += @{ Prerelease = $true }
+            }
             Update-PSResource @UpdateArgs
         }
         catch {
@@ -59,7 +63,7 @@ function Import-PsModule {
 
     if ($DoInstallModule) {
         Write-Host "No versions found for module '$ModuleName', installing ..."
-        Install-PsModule -ModuleName $ModuleName -Scope $Scope -FeedUri $FeedUri -Credentials $Credentials
+        Install-PsModule -ModuleName $ModuleName -Scope $Scope -FeedUri $FeedUri -Credentials $Credentials -AllowPrerelease:$AllowPrerelease
     }
 
     Import-Module $ModuleName -DisableNameChecking -Global:$Global -MinimumVersion $MinimumVersion

@@ -4,6 +4,7 @@ function Install-PsModule {
         [Parameter(Mandatory = $true)] [String] $ModuleName,
         [Parameter(Mandatory = $true)] [String] $FeedUri,
         [Parameter(Mandatory = $false)] [pscredential] $Credentials,
+        [Parameter(Mandatory = $false)] [switch] $AllowPrerelease,
         [Parameter(Mandatory = $false)] [string] $Scope = "CurrentUser"
     )
 
@@ -23,6 +24,9 @@ function Install-PsModule {
         }
         if ($Credentials) {
             $ArgObject += @{ Credential = $Credentials }
+        }
+        if ($AllowPrerelease) {
+            $ArgObject += @{ Prerelease = $true }
         }
         Install-PSResource @ArgObject
     }

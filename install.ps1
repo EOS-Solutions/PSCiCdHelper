@@ -22,6 +22,10 @@ if ($RequiresDownload) {
         Expand-Archive $Filename -DestinationPath $TempFolder
         Rename-Item "$TempFolder\PsCiCdHelper-main" "$TempFolder\PsCiCdHelper"
     }
+    catch {
+        Write-Host "An error occurred:"
+        Write-Host $_
+    }
     finally {
         if ([IO.File]::Exists($Filename)) { [IO.File]::Delete($Filename) }
     }

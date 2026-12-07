@@ -18,8 +18,8 @@ if ($RequiresDownload) {
     if ([IO.Directory]::Exists($TempFolder)) { [IO.Directory]::Delete($TempFolder, $true) }
     try {
         Write-Host "Downloading from '$Uri'"
-        Invoke-WebRequest -Uri $Uri -OutFile $Filename -Headers @{"Cache-Control" = "no-cache" }
-        Expand-Archive $Filename -DestinationPath $TempFolder
+        Invoke-WebRequest -Uri $Uri -OutFile $Filename -Headers @{"Cache-Control" = "no-cache" } -ErrorAction Stop
+        Expand-Archive $Filename -DestinationPath $TempFolder -ErrorAction Stop
         Rename-Item "$TempFolder\PsCiCdHelper-main" "$TempFolder\PsCiCdHelper"
     }
     catch {

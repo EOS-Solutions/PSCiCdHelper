@@ -6,10 +6,10 @@ catch {
     Import-Module Microsoft.PowerShell.PSResourceGet -Global
 }
 
-. "$PSScriptRoot\Get-NugetCredentials.ps1"
-. "$PSScriptRoot\Initialize-NuGetFeed.ps1"
-. "$PSScriptRoot\Register-PSRepositoryV3.ps1"
-. "$PSScriptRoot\Unregister-PSRepositoryV3.ps1"
-. "$PSScriptRoot\Publish-PsModule.ps1"
-. "$PSScriptRoot\Install-PsModule.ps1"
-. "$PSScriptRoot\Import-PsModule.ps1"
+. (Join-Path $PSScriptRoot "Get-NugetCredentials.ps1")
+. (Join-Path $PSScriptRoot "Initialize-NuGetFeed.ps1")
+. (Join-Path $PSScriptRoot "Register-PSRepositoryV3.ps1")
+. (Join-Path $PSScriptRoot "Unregister-PsRepositoryV3.ps1")
+. (Join-Path $PSScriptRoot "Publish-PsModule.ps1")
+. (Join-Path $PSScriptRoot "Install-PsModule.ps1")
+. (Join-Path $PSScriptRoot "Import-PsModule.ps1")
